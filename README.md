@@ -1,84 +1,41 @@
-# Tic Tac Toe with Pygame and Prover9
+# Tic Tac Toe with Prover9
 
-A simple yet advanced implementation of the classic Tic Tac Toe game using Python and Pygame, with additional logic validation powered by Prover9.
+A Pygame Tic Tac Toe where a theorem prover decides who won. After every move the game writes the board as first-order logic facts, adds the eight winning lines as rules, and asks [Prover9](https://www.cs.unm.edu/~mccune/prover9/) to prove `win(X)` or `win(O)`. If the proof succeeds, the game ends.
 
-## Features
+## How the logic works
 
-- **Two-player interaction:**
-  - The user plays as "X," and the computer plays as "O."
-  - Alternating turns between the user and computer.
+`prover.py` turns the board into an input file like this:
 
-- **Winner detection:**
-  - Uses Prover9, a theorem prover, to verify winning conditions logically.
+```
+formulas(assumptions).
+mark(1,1,X).
+mark(1,2,O).
+mark(1,3,E).
+...
+mark(1,1,X) & mark(1,2,X) & mark(1,3,X) -> win(X).
+...
+end_of_list.
 
-- **Dynamic scoring system:**
-  - Tracks the user's wins, the computer's wins, and ties across games.
+formulas(goals).
+win(X).
+end_of_list.
+```
 
-- **Pop-up notifications:**
-  - Displays messages when a game ends, indicating the winner or if it's a tie.
+It then runs `bin/prover9 -f solve.in` and checks the output for a proof.
 
-- **Smooth gameplay:**
-  - The computer's move is delayed slightly to simulate "thinking."
-  - Restart the game without freezing or interrupting the flow.
+## Gameplay
 
-- **Interactive UI:**
-  - Hover effects on the restart button and responsive design for gameplay.
+- You play X and the computer plays O. The computer picks a random empty cell after a short delay.
+- The game keeps a running score of your wins, the computer's wins and ties.
+- A popup shows the result when a game ends, and the restart button starts a new round.
 
-## Technologies Used
+## Running it
 
-- **Python**: Core programming language.
-- **Pygame**: For rendering the game UI and handling interactions.
-- **NumPy**: Efficiently manages the game grid.
-- **Prover9**: Validates game logic and winning conditions.
+Requires Python 3.10+ and Linux, because the repo ships a Linux Prover9 binary in `bin/`.
 
-## Setup Instructions
+```bash
+pip install -r requirements.txt
+python game.py
+```
 
-### Prerequisites
-
-- Python 3.10 or higher
-- Pygame library
-- Prover9 installed on your system
-- NumPy library
-
-### Installation Steps
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/<your-username>/tic-tac-toe.git
-   cd tic-tac-toe
-
-2. **Install dependencies**:
-    ```bash
-    pip install -r requirements.txt
-
-3. **Run the game**:
-    ```bash
-    python game.py
-
-### How to Play
-
-1. **Launch the game by running**:
-    ```bash
-    python game.py
-
-2. **Take your turn**:
-    - Click on an empty cell to place **"X"**.
-
-3. **Computer's move**:
-
-   - The computer will automatically place **"O"** in a random empty cell.
-
-4. **Game progress**:
-
-   - The game will continue until:
-     - **Someone wins** (a pop-up will announce the winner), or
-     - **All cells are filled**, resulting in a tie.
-
-5. **Dynamic scoring**:
-
-   - Scores for the **user**, **computer**, and **ties** are updated on the screen in real time.
-
-6. **Restart the game**:
-
-   - Click the **Restart button** or press the **R** key to reset the game and start fresh.
-
+On another OS, install Prover9 yourself and change the path in `prover.py`.
