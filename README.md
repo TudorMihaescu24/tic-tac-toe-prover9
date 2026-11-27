@@ -2,6 +2,8 @@
 
 A Pygame Tic Tac Toe where a theorem prover decides who won. After every move the game writes the board as first-order logic facts, adds the eight winning lines as rules, and asks [Prover9](https://www.cs.unm.edu/~mccune/prover9/) to prove `win(X)` or `win(O)`. If the proof succeeds, the game ends.
 
+<p align="center"><img src="docs/screenshots/game.png" width="400" alt="Tic Tac Toe game with the user winning"></p>
+
 ## How the logic works
 
 `prover.py` turns the board into an input file like this:
